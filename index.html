@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070d">
+  <title>GLASSWRIGHT // ARCHIVE TERMINAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+  <main class="terminal" aria-live="polite">
+    <header class="masthead">
+      <div class="seal">GW<span>⌖</span></div>
+      <div class="brand">
+        <div class="eyebrow">HOUSE GLASSWRIGHT // INTERNAL NETWORK</div>
+        <h1>ARCHIVE ACCESS</h1>
+        <div class="subline">SECURE MESSAGE RETRIEVAL TERMINAL</div>
+      </div>
+      <div class="status"><i></i> CONNECTION STABLE<br><span>NODE 07-A</span></div>
+    </header>
+
+    <div class="rule"><span>AUTHORIZED PERSONNEL ONLY</span><span>REV. 04 / ETERNIA</span></div>
+
+    <section id="entryScreen" class="screen entry-screen">
+      <div class="section-mark">01 <span>/ REQUEST</span></div>
+      <p class="prompt">Enter the retrieval phrase supplied with your correspondence.</p>
+      <form id="codeForm" autocomplete="off">
+        <label for="accessCode">ACCESS PHRASE</label>
+        <div class="input-row">
+          <input id="accessCode" name="accessCode" type="text" spellcheck="false" autocapitalize="characters" maxlength="64" placeholder="•••• •••• ••••" required>
+          <button type="submit" id="submitButton">ENTER <span>↵</span></button>
+        </div>
+      </form>
+      <p id="errorMessage" class="error" role="status"></p>
+      <div class="footnote"><span>UNAUTHORIZED QUERIES ARE LOGGED.</span><span>SESSION: <b id="sessionId">----</b></span></div>
+    </section>
+
+    <section id="messageScreen" class="screen message-screen" hidden>
+      <div class="section-mark">02 <span>/ TRANSMISSION</span></div>
+      <div class="transmission-head"><span>INCOMING RECORD</span><span id="recordId">REC-000</span></div>
+      <div id="messageText" class="message-text" aria-live="off"></div>
+      <div class="typing-line"><i></i><span id="typingStatus">DECODING MESSAGE...</span></div>
+    </section>
+
+    <footer class="footer">
+      <span>GLASSWRIGHT ARCHIVAL SYSTEMS</span>
+      <span>PROPERTY OF HOUSE GLASSWRIGHT</span>
+    </footer>
+  </main>
+  <audio id="transmissionAudio" preload="auto"></audio>
+  <script src="codes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
